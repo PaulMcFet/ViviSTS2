@@ -27,10 +27,15 @@ public class ViviMod : PlaceholderCharacterModel
         {
             var instance = scene.Instantiate();
 
-            GD.Print("[ViviMod] Scene instantiated: " + (instance != null));
-            GD.Print("[ViviMod] Root type: " + instance.GetType().Name);
-
-            instance.QueueFree();
+            if (instance != null)
+            {
+                GD.Print("[ViviMod] Root type: " + instance.GetType().Name);
+                instance.QueueFree();
+            }
+            else
+            {
+                GD.PushWarning("[ViviMod] Failed to instantiate Vivi scene.");
+            }
         }
     }
     public const string CharacterId = "ViviMod";
@@ -49,6 +54,21 @@ public class ViviMod : PlaceholderCharacterModel
             return "res://Assets/Scenes/Vivi.tscn";
         }
     }
+
+    public override string CustomRestSiteAnimPath
+    {
+        get
+        {
+            const string path = "res://Assets/Scenes/ViviFireside.tscn";
+
+            GD.Print("[ViviMod] RestSiteAnimPath accessed");
+            GD.Print("[ViviMod] Rest site scene exists: " +
+                     ResourceLoader.Exists(path));
+
+            return path;
+        }
+    }
+
     public override IEnumerable<CardModel> StartingDeck => [
         ModelDb.Card<StrikeIronclad>(),
         ModelDb.Card<StrikeIronclad>(),
@@ -88,6 +108,8 @@ public class ViviMod : PlaceholderCharacterModel
         }
     }
     public override string CustomIconTexturePath => "character_icon_char_name.png".CharacterUiPath();
+    public override string CustomCharacterSelectBg =>    "Char_select_Background.png".CharacterUiPath();
+    public override string CustomMerchantAnimPath => "res://Assets/Scenes/ViviMerchant.tscn";
     public override string CustomCharacterSelectIconPath => "char_select_char_name.png".CharacterUiPath();
     public override string CustomCharacterSelectLockedIconPath => "char_select_char_name_locked.png".CharacterUiPath();
     public override string CustomMapMarkerPath => "map_marker_char_name.png".CharacterUiPath();

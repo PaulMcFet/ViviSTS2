@@ -21,7 +21,7 @@ public class Thundaga : BlackMagicCard
         : base(
             3,
             CardType.Attack,
-            CardRarity.Rare,
+            CardRarity.Event,
             TargetType.AnyEnemy)
     {
     }

@@ -21,7 +21,7 @@ public class Fira : BlackMagicCard
         : base(
             2,
             CardType.Attack,
-            CardRarity.Common,
+            CardRarity.Event,
             TargetType.AnyEnemy)
     {
     }

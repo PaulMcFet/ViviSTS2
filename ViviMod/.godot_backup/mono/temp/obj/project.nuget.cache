@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "dgSpecHash": "GZv8QmIQLks=",
+  "success": true,
+  "projectFilePath": "E:\\Personal Projects\\LGS\\ViviSts2\\ViviMod\\ViviMod.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\hidei\\.nuget\\packages\\alchyr.sts2.baselib\\3.4.7\\alchyr.sts2.baselib.3.4.7.nupkg.sha512",
+    "C:\\Users\\hidei\\.nuget\\packages\\godot.sourcegenerators\\4.5.1\\godot.sourcegenerators.4.5.1.nupkg.sha512",
+    "C:\\Users\\hidei\\.nuget\\packages\\godotsharp\\4.5.1\\godotsharp.4.5.1.nupkg.sha512",
+    "C:\\Users\\hidei\\.nuget\\packages\\godotsharpeditor\\4.5.1\\godotsharpeditor.4.5.1.nupkg.sha512"
+  ],
+  "logs": []
+}

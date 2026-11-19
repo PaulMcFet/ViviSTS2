@@ -24,5 +24,13 @@ public partial class MainFile : Node
         Harmony harmony = new(ModId);
 
         harmony.PatchAll(assembly);
+
+        GD.Print(
+            "[ViviMod] Harmony patches registered: " +
+                 Harmony.GetAllPatchedMethods()
+                    .Count(method =>
+                        Harmony.GetPatchInfo(method)?.Prefixes
+                            .Any(p => p.owner == ModId) == true)
+        );
     }
 }

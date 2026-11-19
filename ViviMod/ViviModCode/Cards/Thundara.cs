@@ -21,7 +21,7 @@ public class Thundara : BlackMagicCard
         : base(
             2,
             CardType.Attack,
-            CardRarity.Uncommon,
+            CardRarity.Event,
             TargetType.AnyEnemy)
     {
     }

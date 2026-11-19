@@ -42,5 +42,13 @@
     "FREYA_JUMP_POWER.title": "Freya's Jump",
     "FREYA_JUMP_POWER.description": "At the start of your next turn, deal {Amount} damage to a random enemy.",
     "VIVI_REGEN_POWER.title": "Regen",
-    "VIVI_REGEN_POWER.description": "At the end of your turn, heal 1 HP. Lasts {Amount} more turns."
+    "VIVI_REGEN_POWER.description": "At the end of your turn, heal 1 HP. Lasts {Amount} more turns.",
+    "VIVIMOD-RUNIC_PROTECTION_POWER.title": "Runic Protection",
+    "VIVIMOD-RUNIC_PROTECTION_POWER.description": "Whenever you play your third Black Magic card each turn, gain {Amount} Block.",
+    "VIVIMOD-MANA_CONDUIT_POWER.title": "Mana Conduit",
+    "VIVIMOD-MANA_CONDUIT_POWER.description": "The first Black Magic card you play each turn costs 0.",
+    "VIVIMOD-ARCANE_FLOW_POWER.title": "Arcane Flow",
+    "VIVIMOD-ARCANE_FLOW_POWER.description": "Every 3 Black Magic cards played, gain 1 Energy.",
+    "VIVIMOD-SPELLWEAVER_POWER.title": "Spellweaver",
+    "VIVIMOD-SPELLWEAVER_POWER.description": "Whenever you upgrade a Black Magic card during combat, draw 1 card."
 }

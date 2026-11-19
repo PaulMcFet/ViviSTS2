@@ -33,7 +33,7 @@ public class Blizzaga : BlackMagicCard
         : base(
             3,
             CardType.Attack,
-            CardRarity.Rare,
+            CardRarity.Event,
             TargetType.AllEnemies)
     {
     }

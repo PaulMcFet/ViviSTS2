@@ -21,7 +21,7 @@ public class Firaga : BlackMagicCard
         : base(
             3,
             CardType.Attack,
-            CardRarity.Uncommon,
+            CardRarity.Event,
             TargetType.AnyEnemy)
     {
     }

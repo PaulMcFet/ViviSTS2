@@ -17,10 +17,15 @@ public sealed class TranceState
 
     public bool IsActive { get; private set; }
 
+    public event Action? TranceStarted;
+    public event Action? TranceEnded;
+
     public void Reset()
     {
+        bool wasActive = IsActive;
         Charge = 0;
         IsActive = false;
+        if (wasActive) TranceEnded?.Invoke();
     }
 
     public TranceState Clone()
@@ -36,12 +41,12 @@ public sealed class TranceState
     /// Called whenever Vivi plays a Black Magic card.
     /// Returns true only when that card activates Trance.
     /// </summary>
-    public bool OnBlackMagicPlayed(bool isRelicGeneratedCopy)
+    public bool OnBlackMagicPlayed(bool isRelicGeneratedCopy, int chargePerSpell = ChargePerSpell)
     {
         if (isRelicGeneratedCopy || IsActive)
             return false;
 
-        return AddCharge(ChargePerSpell);
+        return AddCharge(chargePerSpell);
     }
 
     /// <summary>
@@ -73,6 +78,7 @@ public sealed class TranceState
             return false;
 
         IsActive = true;
+        TranceStarted?.Invoke();
         return true;
     }
 
@@ -86,6 +92,7 @@ public sealed class TranceState
     /// Zero-cost activations are allowed while Trance
     /// is active.
     /// </summary>
+
     public bool TrySpendActivation(
         bool isRelicGeneratedCopy,
         int normalCost = 20)
@@ -94,27 +101,29 @@ public sealed class TranceState
         if (!IsActive || isRelicGeneratedCopy)
             return false;
 
-        // Prevent negative activation costs.
         int cost = Math.Max(0, normalCost);
 
-        // A zero-cost activation is valid.
-        // Trance remains active and no charge is spent.
+        // Zero-cost activations remain valid.
         if (cost == 0)
             return true;
 
-        // Cannot activate if no charge remains.
+        // Safety: end Trance if no charge remains.
         if (Charge <= 0)
         {
             IsActive = false;
+            TranceEnded?.Invoke();
             return false;
         }
 
         // Spend charge, allowing partial payment.
         Charge = Math.Max(0, Charge - cost);
 
-        // Trance ends when the gauge is depleted.
+        // Notify the relic when Trance ends.
         if (Charge == 0)
+        {
             IsActive = false;
+            TranceEnded?.Invoke();
+        }
 
         return true;
     }

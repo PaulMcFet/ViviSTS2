@@ -12,8 +12,17 @@ public abstract class BlackMagicCard(
 {
     public bool IsTranceCopy { get; private set; }
 
+    // The X value preserved from the original spell.
+    // Null means the card has no inherited X value.
+    public int? InheritedX { get; private set; }
+
     public void MarkAsTranceCopy()
     {
         IsTranceCopy = true;
+    }
+
+    public void SetInheritedX(int value)
+    {
+        InheritedX = System.Math.Max(0, value);
     }
 }

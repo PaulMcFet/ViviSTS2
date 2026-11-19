@@ -1,0 +1,11 @@
+{
+    "VIVIMOD-MACE_OF_ZEUS.title": "Mace of Zeus",
+    "VIVIMOD-MACE_OF_ZEUS.description": "Replaces Black Mage Staff. Start each combat in Trance. Retains Black Mage Staff abilities.",
+    "VIVIMOD-MACE_OF_ZEUS.flavor": "The pinnacle of black magic.",
+    "VIVIMOD-SAPPHIRE.title": "Sapphire",
+    "VIVIMOD-SAPPHIRE.description": "Black Magic generates 30 Trance charge instead of 20 while outside Trance.",
+    "VIVIMOD-SAPPHIRE.flavor": "A gem that accelerates magical awakening.",
+    "VIVIMOD-MAGIC_ARMLET.title": "Magic Armlet",
+    "VIVIMOD-MAGIC_ARMLET.description": "At the start of your first turn each combat, gain 1 Artifact.",
+    "VIVIMOD-MAGIC_ARMLET.flavor": "A ward against hostile enchantments."
+}

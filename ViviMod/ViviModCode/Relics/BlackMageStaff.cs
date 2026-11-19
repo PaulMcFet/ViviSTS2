@@ -1,8 +1,10 @@
-﻿
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+
+using Godot;
 
 using BaseLib.Abstracts;
 using BaseLib.Utils;
@@ -15,7 +17,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Combat;
-
+using MegaCrit.Sts2.Core.Nodes.Rooms;
 
 using ViviMod.ViviModCode.Cards;
 using ViviMod.ViviModCode.Character;
@@ -27,6 +29,20 @@ namespace ViviMod.ViviModCode.Relics;
 [Pool(typeof(ViviModRelicPool))]
 public class BlackMageStaff : CustomRelicModel
 {
+    // ---------------------------------------------------------
+    // RELIC ARTWORK
+    // ---------------------------------------------------------
+
+    public override string PackedIconPath =>
+        "res://ViviMod/images/charui/BlackMageStaff.png";
+
+    protected override string BigIconPath =>
+        "res://ViviMod/images/charui/BlackMageStaff.png";
+
+    // ---------------------------------------------------------
+    // TRANCE STATE
+    // ---------------------------------------------------------
+
     // Tracks current Trance charge and active Trance state.
     private TranceState _trance = new();
 
@@ -38,7 +54,6 @@ public class BlackMageStaff : CustomRelicModel
     private int _blackMagicSpellsThisTurn;
 
     public int TranceCharge => _trance.Charge;
-
     public bool IsInTrance => _trance.IsActive;
 
     public int UniqueBlackMagicSpellsPlayed =>
@@ -47,27 +62,134 @@ public class BlackMageStaff : CustomRelicModel
     public int BlackMagicSpellsThisTurn =>
         _blackMagicSpellsThisTurn;
 
+    // ---------------------------------------------------------
+    // TRANCE ANIMATION HANDLING
+    // ---------------------------------------------------------
+
     /// <summary>
-    /// Requests Trance charge from another card or effect.
-    /// TranceState determines whether the charge is allowed.
+    /// Finds Vivi's AnimatedSprite2D through the combat room.
+    /// Only accesses the creature belonging to this relic's owner.
     /// </summary>
-    public void GainTrance(int amount)
+    private AnimatedSprite2D? GetViviSprite()
     {
-        _trance.GainCharge(amount);
-        InvokeDisplayAmountChanged();
+        var combatRoom = NCombatRoom.Instance;
+
+        if (combatRoom == null)
+            return null;
+
+        var creatureNode =
+            combatRoom.GetCreatureNode(Owner.Creature);
+
+        if (creatureNode == null)
+            return null;
+
+        var body = creatureNode.Body;
+
+        if (body == null)
+            return null;
+
+        return body.GetNodeOrNull<AnimatedSprite2D>(
+            "AnimatedSprite2D"
+        );
     }
 
     /// <summary>
-    /// Number of copies generated per Trance activation.
-    /// Normal relic: 1.
-    /// Upgraded relic: 2.
+    /// Called when Vivi enters Trance.
+    /// Plays the transformation animation once.
     /// </summary>
-    protected virtual int CopiesPerActivation => 1;
+    private void OnTranceStarted()
+    {
+        var sprite = GetViviSprite();
+
+        if (sprite == null)
+        {
+            GD.PrintErr(
+                "[ViviMod] Cannot find Vivi sprite for Trance!"
+            );
+            return;
+        }
+
+        GD.Print("[ViviMod] Trance transformation started");
+
+        sprite.AnimationFinished -= OnTranceTransformFinished;
+        sprite.AnimationFinished += OnTranceTransformFinished;
+
+        sprite.Offset = new Vector2(0, -66);
+        sprite.Play("Transform into Trance");
+    }
 
     /// <summary>
-    /// Charge consumed when Black Magic activates Doublecast.
-    /// Trance Efficiency reduces the cost from 20 to 15.
+    /// Called when the transformation animation finishes.
+    /// Switches to the looping Trance Idle animation.
     /// </summary>
+    private void OnTranceTransformFinished()
+    {
+        var sprite = GetViviSprite();
+
+        if (sprite == null)
+            return;
+
+        if (!_trance.IsActive)
+            return;
+
+        if (sprite.Animation != "Transform into Trance")
+            return;
+
+        sprite.AnimationFinished -= OnTranceTransformFinished;
+
+        GD.Print("[ViviMod] Trance transformation complete");
+
+        sprite.Offset = new Vector2(0, -40);
+        sprite.Play("Trance Idle");
+    }
+
+    /// <summary>
+    /// Called when Vivi's Trance charge reaches zero.
+    /// Returns Vivi to normal Idle.
+    /// </summary>
+    private void OnTranceEnded()
+    {
+        var sprite = GetViviSprite();
+
+        if (sprite == null)
+            return;
+
+        sprite.AnimationFinished -= OnTranceTransformFinished;
+
+        GD.Print("[ViviMod] Trance ended");
+
+        sprite.Offset = new Vector2(0, -40);
+        sprite.Play("Idle");
+    }
+
+    /// <summary>
+    /// Connects the current TranceState instance to
+    /// the animation event handlers.
+    /// </summary>
+    private void ConnectTranceEvents()
+    {
+        // Remove existing subscriptions to prevent duplicates.
+        _trance.TranceStarted -= OnTranceStarted;
+        _trance.TranceEnded -= OnTranceEnded;
+
+        _trance.TranceStarted += OnTranceStarted;
+        _trance.TranceEnded += OnTranceEnded;
+    }
+
+    /// <summary>
+    /// Requests Trance charge from another card or effect.
+    /// </summary>
+    public void GainTrance(int amount)
+    {
+        ConnectTranceEvents();
+
+        _trance.GainCharge(amount);
+
+        InvokeDisplayAmountChanged();
+    }
+
+    protected virtual int CopiesPerActivation => 1;
+
     protected virtual int ActivationChargeCost
     {
         get
@@ -94,6 +216,8 @@ public class BlackMageStaff : CustomRelicModel
     /// </summary>
     public override Task BeforeCombatStart()
     {
+        ConnectTranceEvents();
+
         _trance.Reset();
         _blackMagicHistory.Reset();
         _blackMagicSpellsThisTurn = 0;
@@ -130,6 +254,8 @@ public class BlackMageStaff : CustomRelicModel
         if (creature != Owner.Creature || delta >= 0)
             return Task.CompletedTask;
 
+        ConnectTranceEvents();
+
         int hpLost = (int)Math.Ceiling(-delta);
 
         _trance.OnDamageTaken(hpLost);
@@ -147,32 +273,27 @@ public class BlackMageStaff : CustomRelicModel
         PlayerChoiceContext choiceContext,
         CardPlay cardPlay)
     {
-        // Only react to cards played by Vivi.
         if (cardPlay.Player != Owner)
             return;
 
-        // Only Black Magic cards interact with this relic.
         if (cardPlay.Card is not BlackMagicCard spell)
             return;
 
-        // Count every Black Magic card played this turn.
-        // Generated Trance copies count towards card synergies.
+        ConnectTranceEvents();
+
         _blackMagicSpellsThisTurn++;
 
-        // Record the spell type for Freya Dragon's Crest.
-        // Repeated plays of the same spell count only once.
         _blackMagicHistory.Record(spell);
 
-        // Charge Trance if eligible.
-        // Relic-generated copies never charge Trance.
         bool enteredTrance =
-            _trance.OnBlackMagicPlayed(spell.IsTranceCopy);
+            _trance.OnBlackMagicPlayed(
+                spell.IsTranceCopy,
+                Owner.Relics.OfType<Sapphire>().Any() ? 30 : TranceState.ChargePerSpell);
 
         InvokeDisplayAmountChanged();
 
         // The spell that enters Trance does not Doublecast.
         // Relic-generated copies cannot trigger Doublecast.
-        // No copies are generated outside active Trance.
         if (enteredTrance ||
             spell.IsTranceCopy ||
             !_trance.IsActive)
@@ -183,8 +304,6 @@ public class BlackMageStaff : CustomRelicModel
         if (Owner.Creature.CombatState == null)
             return;
 
-        // ActivationChargeCost automatically accounts
-        // for the Trance Efficiency Power.
         if (!_trance.TrySpendActivation(
             spell.IsTranceCopy,
             ActivationChargeCost))
@@ -200,8 +319,6 @@ public class BlackMageStaff : CustomRelicModel
         {
             var copy = (BlackMagicCard)spell.CreateClone();
 
-            // Prevent further Trance charging
-            // or recursive copy generation.
             copy.MarkAsTranceCopy();
 
             // Generated copies cost 0 for this combat.
@@ -216,7 +333,6 @@ public class BlackMageStaff : CustomRelicModel
             copies.Add(copy);
         }
 
-        // Add generated cards directly to Vivi's hand.
         await CardPileCmd.AddGeneratedCardsToCombat(
             copies,
             PileType.Hand,
@@ -238,8 +354,38 @@ public class BlackMageStaff : CustomRelicModel
     }
 
     /// <summary>
+    /// Plays Vivi's victory animation after winning combat.
+    /// </summary>
+    public override Task AfterCombatVictory(CombatRoom room)
+    {
+        var sprite = GetViviSprite();
+
+        if (sprite == null)
+        {
+            GD.PrintErr("[ViviMod] Victory animation: sprite not found.");
+            return Task.CompletedTask;
+        }
+
+        if (sprite.SpriteFrames == null ||
+            !sprite.SpriteFrames.HasAnimation("Victory"))
+        {
+            GD.PrintErr("[ViviMod] Victory animation not found.");
+            return Task.CompletedTask;
+        }
+
+        GD.Print("[ViviMod] Playing Victory animation.");
+
+        sprite.Offset = new Vector2(0, -40);
+
+        sprite.AnimationFinished -= OnTranceTransformFinished;
+
+        sprite.Play("Victory");
+
+        return Task.CompletedTask;
+    }
+
+    /// <summary>
     /// Ensure cloned relics have independent mutable state.
-    /// The integer turn counter is copied by value.
     /// </summary>
     protected override void DeepCloneFields()
     {
@@ -247,5 +393,9 @@ public class BlackMageStaff : CustomRelicModel
 
         _trance = _trance.Clone();
         _blackMagicHistory = _blackMagicHistory.Clone();
+
+        // The cloned TranceState has no event subscribers.
+        // Connect handlers to this new instance.
+        ConnectTranceEvents();
     }
 }

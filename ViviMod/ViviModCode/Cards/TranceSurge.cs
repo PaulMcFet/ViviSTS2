@@ -25,7 +25,7 @@ public class TranceSurge : ViviModCard
 
     public TranceSurge()
         : base(
-            2,
+            1,
             CardType.Skill,
             CardRarity.Rare,
             TargetType.Self)

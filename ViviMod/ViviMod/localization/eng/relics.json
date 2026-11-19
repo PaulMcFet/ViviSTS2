@@ -1,5 +1,17 @@
 {
     "VIVIMOD-BLACK_MAGE_STAFF.title": "Black Mage Staff",
-    "VIVIMOD-BLACK_MAGE_STAFF.description": "Playing Black Magic outside Trance grants 20 Trance. Gain 5 Trance for each HP lost. At 100 Trance, enter Trance. While in Trance, playing an original Black Magic card consumes 20 Trance and adds a free Ethereal copy to your hand. Copies cannot trigger this effect.",
-    "VIVIMOD-BLACK_MAGE_STAFF.flavor": "A staff carried by a young black mage, brimming with untapped magical potential."
+    "VIVIMOD-BLACK_MAGE_STAFF.description": "Playing Black Magic outside Trance grants 20 Trance. Gain 5 Trance for each HP lost. At 100 Trance, enter Trance. While in Trance, playing an original Black Magic card consumes 20 Trance and adds a free Ethereal, Exhaust copy to your hand. Copies cannot trigger this effect.",
+    "VIVIMOD-BLACK_MAGE_STAFF.flavor": "A staff carried by a young black mage, brimming with untapped magical potential.",
+    "VIVIMOD-RUNNING_SHOES.title": "Running Shoes",
+    "VIVIMOD-RUNNING_SHOES.description": "After your Energy resets each turn, gain 1 Energy.",
+    "VIVIMOD-RUNNING_SHOES.flavor": "A little extra speed goes a long way.",
+    "VIVIMOD-MACE_OF_ZEUS.title": "Mace of Zeus",
+    "VIVIMOD-MACE_OF_ZEUS.description": "Replaces Black Mage Staff. Start each combat in Trance. Playing Black Magic outside Trance grants 20 Trance. Gain 5 Trance for each HP lost. While in Trance, playing an original Black Magic card consumes 20 Trance and adds a free Ethereal, Exhaust copy to your hand. Copies cannot trigger this effect.",
+    "VIVIMOD-MACE_OF_ZEUS.flavor": "A legendary mace imbued with the power to awaken a black mage's true potential.",
+    "VIVIMOD-SAPPHIRE.title": "Sapphire",
+    "VIVIMOD-SAPPHIRE.description": "High Tide: Playing Black Magic outside Trance grants 30 Trance instead of 20.",
+    "VIVIMOD-SAPPHIRE.flavor": "A brilliant blue gemstone that resonates with magical energy.",
+    "VIVIMOD-MAGIC_ARMLET.title": "Magic Armlet",
+    "VIVIMOD-MAGIC_ARMLET.description": "At the start of each combat, gain 1 Artifact.",
+    "VIVIMOD-MAGIC_ARMLET.flavor": "An enchanted armlet that protects its wearer from harmful magic."
 }
