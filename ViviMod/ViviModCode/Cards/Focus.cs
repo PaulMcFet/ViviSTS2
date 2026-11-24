@@ -53,5 +53,6 @@ public class Focus : ViviModCard
     protected override void OnUpgrade()
     {
         _tranceGain += 10;
+        EnergyCost.UpgradeBy(-1);
     }
 }
