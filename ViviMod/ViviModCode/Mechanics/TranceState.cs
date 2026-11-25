@@ -61,6 +61,14 @@ public sealed class TranceState
     /// <summary>
     /// Adds charge from other cards and powers.
     /// </summary>
+    public void ForceTrance()
+    {
+        bool wasActive = IsActive;
+        Charge = MaxCharge;
+        IsActive = true;
+        if (!wasActive) TranceStarted?.Invoke();
+    }
+
     public void GainCharge(int amount)
     {
         AddCharge(amount);
@@ -89,9 +97,19 @@ public sealed class TranceState
     /// If less charge remains than the activation cost,
     /// all remaining charge is consumed.
     ///
-    /// Zero-cost activations are allowed while Trance
-    /// is active.
+    /// Activations always consume at least one charge.
     /// </summary>
+
+    public void LoseActiveCharge(int amount)
+    {
+        if (!IsActive || amount <= 0) return;
+        Charge = Math.Max(0, Charge - amount);
+        if (Charge == 0)
+        {
+            IsActive = false;
+            TranceEnded?.Invoke();
+        }
+    }
 
     public bool TrySpendActivation(
         bool isRelicGeneratedCopy,
@@ -101,11 +119,7 @@ public sealed class TranceState
         if (!IsActive || isRelicGeneratedCopy)
             return false;
 
-        int cost = Math.Max(0, normalCost);
-
-        // Zero-cost activations remain valid.
-        if (cost == 0)
-            return true;
+        int cost = Math.Max(1, normalCost);
 
         // Safety: end Trance if no charge remains.
         if (Charge <= 0)

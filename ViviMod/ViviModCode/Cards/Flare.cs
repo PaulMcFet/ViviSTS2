@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 
@@ -13,6 +14,9 @@ namespace ViviMod.ViviModCode.Cards;
 
 public class Flare : BlackMagicCard
 {
+    public override int MaxUpgradeLevel => 2;
+    public override string Title => new LocString("cards", CurrentUpgradeLevel switch { 0 => "VIVIMOD-FLARE.title", 1 => "VIVIMOD-GIGAFLARE.title", _ => "VIVIMOD-TERAFLARE.title" }).GetFormattedText();
+
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new DamageVar(35m, ValueProp.Move)

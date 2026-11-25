@@ -15,7 +15,7 @@ public class Doomsday : BlackMagicCard
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new DamageVar(25m, ValueProp.Move),
-        new HpLossVar(10m)
+        new HpLossVar(2m)
     ];
 
     public Doomsday()
@@ -45,7 +45,7 @@ public class Doomsday : BlackMagicCard
             .WithHitFx("vfx/vfx_giant_horizontal_slash")
             .Execute(choiceContext);
 
-        // Then lose 10 HP.
+        // Then lose 2 HP.
         await CreatureCmd.Damage(
             choiceContext,
             Owner.Creature,

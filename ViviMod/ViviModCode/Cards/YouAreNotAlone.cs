@@ -27,13 +27,13 @@ public class YouAreNotAlone : ViviModCard
         await PowerCmd.Apply<YouAreNotAlonePower>(
             choiceContext,
             Owner.Creature,
-            1m,
+            CurrentUpgradeLevel > 0 ? 3m : 2m,
             Owner.Creature,
             this);
     }
 
     protected override void OnUpgrade()
     {
-        EnergyCost.UpgradeBy(-1);
+        // Upgrade increases the per-turn copy limit instead.
     }
 }

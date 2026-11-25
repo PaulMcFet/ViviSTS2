@@ -29,7 +29,7 @@ public class TranceEfficiency : ViviModCard
         await PowerCmd.Apply<TranceEfficiencyPower>(
             choiceContext,
             Owner.Creature,
-            1m,
+            5m,
             Owner.Creature,
             this);
     }

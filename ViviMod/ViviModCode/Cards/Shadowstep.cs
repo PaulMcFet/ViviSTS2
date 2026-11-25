@@ -22,6 +22,8 @@ public class Shadowstep : BlackMagicCard
         new BlockVar(4m, ValueProp.Move)
     ];
 
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+
     public Shadowstep()
         : base(
             0,

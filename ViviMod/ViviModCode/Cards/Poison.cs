@@ -8,6 +8,7 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Powers;
 
@@ -15,6 +16,9 @@ namespace ViviMod.ViviModCode.Cards;
 
 public class Poison : BlackMagicCard
 {
+    public override int MaxUpgradeLevel => 2;
+    public override string Title => new LocString("cards", CurrentUpgradeLevel switch { 0 => "VIVIMOD-POISON.title", 1 => "VIVIMOD-POISONA.title", _ => "VIVIMOD-POISONGA.title" }).GetFormattedText();
+
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
         HoverTipFactory.FromPower<PoisonPower>()
@@ -50,6 +54,6 @@ public class Poison : BlackMagicCard
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Poison.UpgradeValueBy(2m);
+        DynamicVars.Poison.UpgradeValueBy(CurrentUpgradeLevel == 2 ? 3m : 2m);
     }
 }

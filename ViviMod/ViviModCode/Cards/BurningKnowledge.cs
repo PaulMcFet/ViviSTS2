@@ -21,6 +21,8 @@ public class BurningKnowledge : ViviModCard
         new DynamicVar("TrancePerCard", 10m)
     ];
 
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+
     public BurningKnowledge()
         : base(
             1,
@@ -39,6 +41,7 @@ public class BurningKnowledge : ViviModCard
             Owner,
             new CardSelectorPrefs(
                 CardSelectorPrefs.ExhaustSelectionPrompt,
+                0,
                 DynamicVars["Cards"].IntValue),
             null,
             this);

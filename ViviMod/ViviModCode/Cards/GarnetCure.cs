@@ -25,7 +25,7 @@ public class GarnetCure : PartyAssistCard
         : base(
             1,
             CardType.Skill,
-            CardRarity.Common,
+            CardRarity.Uncommon,
             TargetType.Self)
     {
     }

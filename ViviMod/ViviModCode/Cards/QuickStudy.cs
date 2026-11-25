@@ -1,3 +1,4 @@
+using System.Linq;
 
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -33,21 +34,12 @@ public class QuickStudy : ViviModCard
         PlayerChoiceContext choiceContext,
         CardPlay cardPlay)
     {
-        await CardPileCmd.Draw(
-            choiceContext,
-            DynamicVars.Cards.IntValue,
-            Owner);
-
-        // TODO:
-        // Check whether the card actually drawn
-        // is a BlackMagicCard.
-        //
-        // Only then grant:
-        //
-        // await CreatureCmd.GainBlock(
-        //     Owner.Creature,
-        //     DynamicVars.Block,
-        //     cardPlay);
+        var combatState = Owner.PlayerCombatState;
+        if (combatState == null) return;
+        var previousHand = combatState.Hand.Cards.ToHashSet();
+        await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.IntValue, Owner);
+        if (combatState.Hand.Cards.Any(card => !previousHand.Contains(card) && card is BlackMagicCard))
+            await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
     }
 
     protected override void OnUpgrade()

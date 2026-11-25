@@ -1,5 +1,7 @@
 
 using System.Collections.Generic;
+using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Entities.Creatures;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -17,6 +19,13 @@ namespace ViviMod.ViviModCode.Powers;
 
 public class YouAreNotAlonePower : PowerModel
 {
+    private int _usedThisTurn;
+    public override Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
+    {
+        if (participants.Contains(Owner)) _usedThisTurn = 0;
+        return Task.CompletedTask;
+    }
+
     public override PowerType Type => PowerType.Buff;
 
     public override PowerStackType StackType =>
@@ -61,10 +70,12 @@ public class YouAreNotAlonePower : PowerModel
         if (staff?.IsInTrance != true)
             return;
 
-        // Generate one copy per stack.
+        if (_usedThisTurn >= Amount) return;
+        _usedThisTurn++;
+        // Generate one copy per eligible card.
         var copies = new List<CardModel>();
 
-        for (int i = 0; i < Amount; i++)
+        for (int i = 0; i < 1; i++)
         {
             var copy = (PartyAssistCard)partyCard.CreateClone();
 

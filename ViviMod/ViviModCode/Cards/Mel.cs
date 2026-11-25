@@ -24,7 +24,7 @@ public class Mel : PartyAssistCard
         : base(
             1,
             CardType.Skill,
-            CardRarity.Common,
+            CardRarity.Uncommon,
             TargetType.Self)
     {
     }

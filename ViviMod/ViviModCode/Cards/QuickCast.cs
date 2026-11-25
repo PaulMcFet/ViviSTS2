@@ -15,7 +15,7 @@ public class QuickCast : ViviModCard
     protected override IEnumerable<DynamicVar> CanonicalVars => [ new CardsVar(1) ];
     
     
-    public QuickCast() : base(0, CardType.Skill, CardRarity.Common, TargetType.Self) { }
+    public QuickCast() : base(0, CardType.Skill, CardRarity.Rare, TargetType.Self) { }
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.IntValue + (Owner.Relics.OfType<BlackMageStaff>().FirstOrDefault()?.IsInTrance == true ? 1 : 0), Owner);

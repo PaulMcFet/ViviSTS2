@@ -13,7 +13,7 @@ using ViviMod.ViviModCode.Relics;
 
 namespace ViviMod.ViviModCode.Cards;
 
-public class CoveringFire : BlackMagicCard
+public class CoveringFire : ViviModCard
 {
     public override bool GainsBlock => true;
 

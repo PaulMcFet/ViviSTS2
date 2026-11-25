@@ -8,7 +8,7 @@ namespace ViviMod.ViviModCode.Relics;
 [Pool(typeof(ViviModRelicPool))]
 public class RunningShoes : CustomRelicModel
 {
-    public override RelicRarity Rarity => RelicRarity.Uncommon;
+    public override RelicRarity Rarity => RelicRarity.Rare;
     public override string PackedIconPath => "res://ViviMod/images/charui/RunningShoes.png";
     protected override string BigIconPath => "res://ViviMod/images/charui/RunningShoes.png";
     public override Task AfterEnergyReset(Player player)

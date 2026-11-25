@@ -14,7 +14,7 @@ public class Thea : PartyAssistCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(7m, ValueProp.Move)
+        new DamageVar(6m, ValueProp.Move)
     ];
 
     public Thea()

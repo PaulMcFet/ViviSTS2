@@ -52,6 +52,10 @@ public class BlackMageStaff : CustomRelicModel
     // Counts all Black Magic cards played during the current turn.
     // Includes Trance-generated copies.
     private int _blackMagicSpellsThisTurn;
+    private HashSet<Type> _uniquePartyCards = new();
+    public int GrandLethalDiscount { get; private set; }
+    public int PartyCardsThisTurn { get; private set; }
+    public int UniquePartyCards => _uniquePartyCards.Count;
 
     public int TranceCharge => _trance.Charge;
     public bool IsInTrance => _trance.IsActive;
@@ -188,19 +192,28 @@ public class BlackMageStaff : CustomRelicModel
         InvokeDisplayAmountChanged();
     }
 
+    public void ForceTrance()
+    {
+        ConnectTranceEvents();
+        _trance.ForceTrance();
+        InvokeDisplayAmountChanged();
+    }
+
+    public override bool TryModifyEnergyCostInCombat(CardModel card, decimal originalCost, out decimal modifiedCost)
+    {
+        modifiedCost = originalCost;
+        if (card.Owner != Owner || card is not GrandLethal lethal || lethal.IsPartyAssistCopy || originalCost < 0 || GrandLethalDiscount == 0)
+            return false;
+        modifiedCost = Math.Max(0m, originalCost - GrandLethalDiscount);
+        return true;
+    }
+
     protected virtual int CopiesPerActivation => 1;
 
-    protected virtual int ActivationChargeCost
-    {
-        get
-        {
-            bool hasTranceEfficiency = Owner.Creature.Powers
-                .OfType<TranceEfficiencyPower>()
-                .Any();
+    protected virtual int ActivationChargeCost => 20;
 
-            return hasTranceEfficiency ? 15 : 20;
-        }
-    }
+    private int SpellCharge => (Owner.Relics.OfType<Sapphire>().Any() ? 30 : TranceState.ChargePerSpell)
+        + (int)Owner.Creature.Powers.OfType<TranceEfficiencyPower>().Sum(power => power.Amount);
 
     public override RelicRarity Rarity =>
         RelicRarity.Starter;
@@ -220,6 +233,9 @@ public class BlackMageStaff : CustomRelicModel
 
         _trance.Reset();
         _blackMagicHistory.Reset();
+        _uniquePartyCards.Clear();
+        GrandLethalDiscount = 0;
+        PartyCardsThisTurn = 0;
         _blackMagicSpellsThisTurn = 0;
 
         InvokeDisplayAmountChanged();
@@ -239,6 +255,10 @@ public class BlackMageStaff : CustomRelicModel
         if (participants.Contains(Owner.Creature))
         {
             _blackMagicSpellsThisTurn = 0;
+            PartyCardsThisTurn = 0;
+            ConnectTranceEvents();
+            _trance.LoseActiveCharge(10);
+            InvokeDisplayAmountChanged();
         }
 
         return Task.CompletedTask;
@@ -276,6 +296,13 @@ public class BlackMageStaff : CustomRelicModel
         if (cardPlay.Player != Owner)
             return;
 
+        if (cardPlay.Card is PartyAssistCard party && !party.IsPartyAssistCopy)
+        {
+            PartyCardsThisTurn++;
+            if (party is not GrandLethal) GrandLethalDiscount = Math.Min(9, GrandLethalDiscount + 1);
+            _uniquePartyCards.Add(party.GetType());
+        }
+
         if (cardPlay.Card is not BlackMagicCard spell)
             return;
 
@@ -288,7 +315,7 @@ public class BlackMageStaff : CustomRelicModel
         bool enteredTrance =
             _trance.OnBlackMagicPlayed(
                 spell.IsTranceCopy,
-                Owner.Relics.OfType<Sapphire>().Any() ? 30 : TranceState.ChargePerSpell);
+                SpellCharge);
 
         InvokeDisplayAmountChanged();
 
@@ -346,6 +373,9 @@ public class BlackMageStaff : CustomRelicModel
     {
         _trance.Reset();
         _blackMagicHistory.Reset();
+        _uniquePartyCards.Clear();
+        GrandLethalDiscount = 0;
+        PartyCardsThisTurn = 0;
         _blackMagicSpellsThisTurn = 0;
 
         InvokeDisplayAmountChanged();
@@ -393,6 +423,7 @@ public class BlackMageStaff : CustomRelicModel
 
         _trance = _trance.Clone();
         _blackMagicHistory = _blackMagicHistory.Clone();
+        _uniquePartyCards = new HashSet<Type>(_uniquePartyCards);
 
         // The cloned TranceState has no event subscribers.
         // Connect handlers to this new instance.

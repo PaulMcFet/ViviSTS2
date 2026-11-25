@@ -41,7 +41,7 @@ public class Spellcraft : ViviModCard
             Owner.Character.CardPool.GetUnlockedCards(
                 Owner.UnlockState,
                 Owner.RunState.CardMultiplayerConstraint)
-                .Where(card => card is BlackMagicCard),
+                .Where(SpellGenerationRules.CanGenerateBlackMagic),
             1,
             Owner.RunState.Rng.CombatCardGeneration
         ).FirstOrDefault();

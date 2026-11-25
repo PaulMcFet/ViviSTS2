@@ -58,7 +58,7 @@ public class ArcaneRecyclingPower : PowerModel
                     player.Character.CardPool.GetUnlockedCards(
                         player.UnlockState,
                         player.RunState.CardMultiplayerConstraint)
-                        .Where(candidate => candidate is BlackMagicCard),
+                        .Where(SpellGenerationRules.CanGenerateBlackMagic),
                     1,
                     player.RunState.Rng.CombatCardGeneration
                 ).FirstOrDefault();

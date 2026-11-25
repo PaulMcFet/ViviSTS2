@@ -59,7 +59,7 @@ public class QuinaEat : PartyAssistCard
             .Execute(choiceContext);
 
         // Gain maximum HP only if this attack killed its target.
-        if (shouldTriggerFatal &&
+        if (!IsPartyAssistCopy && shouldTriggerFatal &&
             attackCommand.Results
                 .SelectMany(results => results)
                 .Any(result => result.WasTargetKilled))

@@ -1,4 +1,4 @@
-﻿using BaseLib.Abstracts;
+using BaseLib.Abstracts;
 using BaseLib.Utils.NodeFactories;
 using ViviMod.ViviModCode.Extensions;
 using Godot;
@@ -70,18 +70,18 @@ public class ViviMod : PlaceholderCharacterModel
     }
 
     public override IEnumerable<CardModel> StartingDeck => [
-        ModelDb.Card<StrikeIronclad>(),
-        ModelDb.Card<StrikeIronclad>(),
-        ModelDb.Card<StrikeIronclad>(),
-        ModelDb.Card<StrikeIronclad>(),
+        ModelDb.Card<StrikeVivi>(),
+        ModelDb.Card<StrikeVivi>(),
+        ModelDb.Card<StrikeVivi>(),
 
-        ModelDb.Card<DefendIronclad>(),
-        ModelDb.Card<DefendIronclad>(),
-        ModelDb.Card<DefendIronclad>(),
-        ModelDb.Card<DefendIronclad>(),
+        ModelDb.Card<DefendVivi>(),
+        ModelDb.Card<DefendVivi>(),
+        ModelDb.Card<DefendVivi>(),
 
         ModelDb.Card<Fire>(),
-        ModelDb.Card<Focus>()
+        ModelDb.Card<Focus>(),
+        ModelDb.Card<Blizzard>(),
+        ModelDb.Card<SteinerGuard>()
 
     ];
 
@@ -108,7 +108,7 @@ public class ViviMod : PlaceholderCharacterModel
         }
     }
     public override string CustomIconTexturePath => "character_icon_char_name.png".CharacterUiPath();
-    public override string CustomCharacterSelectBg =>    "Char_select_Background.png".CharacterUiPath();
+    public override string CustomCharacterSelectBg =>    "res://Assets/Scenes/ViviCharacterSelectBg.tscn";
     public override string CustomMerchantAnimPath => "res://Assets/Scenes/ViviMerchant.tscn";
     public override string CustomCharacterSelectIconPath => "char_select_char_name.png".CharacterUiPath();
     public override string CustomCharacterSelectLockedIconPath => "char_select_char_name_locked.png".CharacterUiPath();

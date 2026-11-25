@@ -51,7 +51,7 @@ public class SteinerMagicSword : PartyAssistCard
         // Upgraded: +7 damage per spell.
         decimal totalDamage =
             DynamicVars.Damage.BaseValue +
-            spellsPlayed *
+            Math.Min(8, spellsPlayed) *
             DynamicVars["DamagePerSpell"].BaseValue;
 
         await DamageCmd

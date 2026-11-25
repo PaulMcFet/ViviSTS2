@@ -34,6 +34,7 @@ public class ZidaneSteal : PartyAssistCard
         PlayerChoiceContext choiceContext,
         CardPlay cardPlay)
     {
+        if (IsPartyAssistCopy) return;
         await PlayerCmd.GainGold(
             DynamicVars["Gold"].IntValue,
             Owner);

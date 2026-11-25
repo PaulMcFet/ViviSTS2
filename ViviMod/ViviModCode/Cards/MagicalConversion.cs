@@ -51,7 +51,7 @@ public class MagicalConversion : ViviModCard
                 Owner.UnlockState,
                 Owner.RunState.CardMultiplayerConstraint)
                 .Where(card =>
-                    card is BlackMagicCard &&
+                    SpellGenerationRules.CanGenerateBlackMagic(card) &&
                     card.Rarity == CardRarity.Common),
             1,
             Owner.RunState.Rng.CombatCardGeneration
