@@ -254,6 +254,7 @@ libraries = {
 &"": SubResource("AnimationLibrary_ukpew")
 }
 autoplay = "Idle"
+next/Attack = &"Idle"
 
 [node name="Sprite2D" type="Sprite2D" parent="Visuals"]
 position = Vector2(330, -405)
