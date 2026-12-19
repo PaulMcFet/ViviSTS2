@@ -1903,29 +1903,31 @@ animations = [{
 script = ExtResource("1_tg2s0")
 
 [node name="IntentPos" type="Marker2D" parent="."]
+position = Vector2(0, -240)
 
 [node name="Visuals" type="Node2D" parent="."]
+position = Vector2(0, -120)
 script = ExtResource("2_4oxw0")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visuals"]
-position = Vector2(-10.000001, 10.000001)
 scale = Vector2(4.083, 4)
 sprite_frames = SubResource("SpriteFrames_6irwk")
-animation = &"Meteor"
+animation = &"Idle"
 autoplay = "Idle"
-offset = Vector2(0, -40)
 flip_h = true
 
 [node name="Bounds" type="Control" parent="."]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -158.5
+offset_top = -248.0
+offset_right = 158.5
+grow_horizontal = 2
+grow_vertical = 0
 
 [node name="CenterPos" type="Marker2D" parent="."]
-
-[node name="FormVfx" type="Control" parent="."]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+position = Vector2(0, -120)
