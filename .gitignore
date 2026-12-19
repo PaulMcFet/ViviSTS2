@@ -2,7 +2,7 @@
 bin/
 /android/
 .git/
-.idea/
+.idea/*
 .vs/
 publish/
 Properties/
