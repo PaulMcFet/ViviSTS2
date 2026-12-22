@@ -199,13 +199,33 @@ public class BlackMageStaff : CustomRelicModel
         InvokeDisplayAmountChanged();
     }
 
-    public override bool TryModifyEnergyCostInCombat(CardModel card, decimal originalCost, out decimal modifiedCost)
+    public override bool TryModifyEnergyCostInCombat(
+        CardModel card,
+        decimal originalCost,
+        out decimal modifiedCost)
     {
         modifiedCost = originalCost;
-        if (card.Owner != Owner || card is not GrandLethal lethal || lethal.IsPartyAssistCopy || originalCost < 0 || GrandLethalDiscount == 0)
+
+        if (card.Owner != Owner || originalCost <= 0m)
             return false;
-        modifiedCost = Math.Max(0m, originalCost - GrandLethalDiscount);
-        return true;
+
+        // Preserve the existing Party Assist discount for Grand Lethal.
+        if (card is GrandLethal lethal && !lethal.IsPartyAssistCopy &&
+            GrandLethalDiscount > 0)
+        {
+            modifiedCost = Math.Max(0m, originalCost - GrandLethalDiscount);
+            return true;
+        }
+
+        // Count Black Magic already played this turn, including Trance copies.
+        if (card is GrandFinale finale && !finale.IsTranceCopy &&
+            BlackMagicSpellsThisTurn > 0)
+        {
+            modifiedCost = Math.Max(0m, originalCost - BlackMagicSpellsThisTurn);
+            return true;
+        }
+
+        return false;
     }
 
     protected virtual int CopiesPerActivation => 1;

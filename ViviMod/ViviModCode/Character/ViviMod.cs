@@ -79,9 +79,7 @@ public class ViviMod : PlaceholderCharacterModel
         ModelDb.Card<DefendVivi>(),
 
         ModelDb.Card<Fire>(),
-        ModelDb.Card<Focus>(),
-        ModelDb.Card<Blizzard>(),
-        ModelDb.Card<SteinerGuard>()
+        ModelDb.Card<Focus>()
 
     ];
 
